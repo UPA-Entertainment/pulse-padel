@@ -22,12 +22,13 @@
 @media(max-width:780px){.hero-video{grid-row:1;margin:1rem 0 0}.hero-inner{padding-block:1.5rem 2.5rem}}
 
 .instagram-feature{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,23rem);gap:1.5rem;align-items:center;margin-top:2rem;padding:clamp(1rem,3vw,2rem);background:var(--panel)}.instagram-feature p{color:var(--muted)}.instagram-feature iframe{width:100%;height:30rem;background:#fff;border:0}@media(max-width:700px){.instagram-feature{grid-template-columns:1fr}}
+.club-logo{display:block;width:clamp(7rem,13vw,10rem);height:auto;background:white;border-radius:3px;object-fit:contain}.club-media{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1.5rem;margin-top:1.5rem}.club-media figure{margin:0;min-width:0;background:var(--panel)}.club-media iframe{display:block;width:100%;height:29rem;border:0;background:white}.club-media figcaption{padding:.8rem 1rem}.club-media a{color:var(--lime)}@media(max-width:700px){.club-media{grid-template-columns:1fr}}
 </style>
 
 </head>
 <body>
 <header class="bar" id="top">
-<a class="brand" href="#top"><span class="brandmark" aria-hidden="true">◒</span><span>PULSE<span class="brand-sub">PADEL HUB</span></span></a>
+<a class="brand" href="#top"><img class="club-logo" src="https://paybycourts3.s3.amazonaws.com/uploads/facility/logo/805/Facility_Logos__MDM___800_x_256_px___3_.png" alt="Pulse Padel Hub" width="800" height="256"></a>
 <nav aria-label="Main navigation">
 <a href="#services" data-es="Servicios">Services</a>
 <a href="#videos" data-es="Videos">Videos</a>
@@ -76,8 +77,12 @@
 <h2 data-es="Aprendé a jugar.">Learn to play.</h2>
 <div id="video-grid" class="video-grid"></div>
 <div class="instagram-feature">
-<div><h3 data-es="Pulse en Instagram">Pulse on Instagram</h3><p data-es="Mirá los reels del club para ver cómo se juega y qué pasa en las canchas.">See the club’s reels for a look at what’s happening on court.</p><div class="hero-actions"><a class="button ghost" href="https://www.instagram.com/pulsepadelhub/reel/DgTSQyzzC7K/" data-es="Abrir este reel">Open this reel</a><a class="button ghost" href="https://www.instagram.com/pulsepadelhub/reels/" data-es="Más reels del club">More club reels</a></div></div>
-<iframe src="https://www.instagram.com/reel/DgTSQyzzC7K/embed/" loading="lazy" title="Pulse Padel Hub on Instagram"></iframe>
+<div><h3 data-es="Pulse en Instagram">Pulse on Instagram</h3><p data-es="Mirá los reels del club para ver cómo se juega y qué pasa en las canchas.">See the club’s reels for a look at what’s happening on court.</p><div class="hero-actions"><a class="button ghost" href="https://www.instagram.com/pulsepadelhub/reel/C-5gmSPugpD/" data-es="Abrir este reel">Open this reel</a><a class="button ghost" href="https://www.instagram.com/pulsepadelhub/reels/" data-es="Más reels del club">More club reels</a></div></div>
+<iframe src="https://www.instagram.com/reel/C-5gmSPugpD/embed/" loading="lazy" title="Pulse Padel Hub on Instagram"></iframe>
+</div>
+<div class="club-media">
+<figure><iframe src="https://www.instagram.com/p/DXXOWAkCdsH/embed/" loading="lazy" title="Photo from Pulse Padel Hub"></iframe><figcaption><a href="https://www.instagram.com/pulsepadelhub/p/DXXOWAkCdsH/" data-es="Ver la foto en Instagram">See the photo on Instagram</a></figcaption></figure>
+<figure><iframe src="https://www.instagram.com/reel/DXNRUDFiWWh/embed/" loading="lazy" title="Pulse Padel Hub play and booking reel"></iframe><figcaption><a href="https://www.instagram.com/pulsepadelhub/reel/DXNRUDFiWWh/" data-es="Ver el reel en Instagram">Watch the reel on Instagram</a></figcaption></figure>
 </div>
 </div></section>
 <section id="visit" class="wrap section visit">
@@ -97,7 +102,7 @@
 </div>
 </section>
 </main>
-<footer class="bar"><a class="brand" href="#top"><span class="brandmark" aria-hidden="true">◒</span><span>PULSE<span class="brand-sub">PADEL HUB</span></span></a><span>North Miami, Florida</span><a href="https://www.instagram.com/pulsepadelhub/">Instagram</a><a href="https://www.facebook.com/pulsepadelhub">Facebook</a><a href="tel:+17542099564">(754) 209-9564</a><small><a href="https://simplepadel.com/where-to-play-padel-in-north-miami-us/" data-es="Foto de portada · SimplePadel">Cover photo · SimplePadel</a></small></footer>
+<footer class="bar"><a class="brand" href="#top"><img class="club-logo" src="https://paybycourts3.s3.amazonaws.com/uploads/facility/logo/805/Facility_Logos__MDM___800_x_256_px___3_.png" alt="Pulse Padel Hub" width="800" height="256"></a><span>North Miami, Florida</span><a href="https://www.instagram.com/pulsepadelhub/">Instagram</a><a href="https://www.facebook.com/pulsepadelhub">Facebook</a><a href="tel:+17542099564">(754) 209-9564</a><small><a href="https://simplepadel.com/where-to-play-padel-in-north-miami-us/" data-es="Foto de portada · SimplePadel">Cover photo · SimplePadel</a></small></footer>
 <script>
 const videos = [
   { id: "CQC26clP9rc", title: ["Padel rules in Spanish", "Reglas del pádel"], credit: ["Spanish-language explainer by Proyecto Capricho Español", "Video en español de Proyecto Capricho Español"] },
@@ -166,11 +171,11 @@ function setLanguage(language) {
     const frame = player.querySelector("iframe");
     if (frame) frame.title = video.title[index];
   });
-  try { localStorage.setItem("pulse-language", language); } catch {}
+  try { localStorage.setItem("pulse-language-en-first", language); } catch {}
 }
 
-let preferredLanguage = navigator.language.startsWith("es") ? "es" : "en";
-try { preferredLanguage = localStorage.getItem("pulse-language") || preferredLanguage; } catch {}
+let preferredLanguage = "en";
+try { preferredLanguage = localStorage.getItem("pulse-language-en-first") || preferredLanguage; } catch {}
 setLanguage(preferredLanguage === "es" ? "es" : "en");
 document.querySelectorAll("[data-language]").forEach(button => {
   button.addEventListener("click", () => setLanguage(button.dataset.language));
