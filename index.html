@@ -14,17 +14,34 @@
 @media(max-width:500px){.header-book{display:none}.services,.video-grid{grid-template-columns:1fr}.hero{min-height:32rem}.strip{gap:.45rem 1rem}.hero-actions{gap:.6rem}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
 .social{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:1rem 2rem}.social p{color:var(--muted);max-width:36rem}.social .hero-actions{align-self:center}
-.hero{grid-template-columns:minmax(0,1.12fr) minmax(0,.88fr);align-items:center;column-gap:clamp(1rem,4vw,4rem);padding-inline:max(5vw,calc((100% - 75rem)/2))}.hero-inner{width:100%}.hero-video{margin:2rem 0;min-width:0;scroll-margin-top:1rem;background:var(--bg);border:1px solid var(--line);box-shadow:0 20px 60px #0006}.hero-video iframe{width:100%;display:block;aspect-ratio:16/9;border:0}.hero-video figcaption{display:flex;flex-wrap:wrap;column-gap:1rem;justify-content:space-between;padding:.65rem .85rem;font-size:.875rem}.hero-video figcaption a{color:var(--lime)}
-@media(max-width:780px){.hero{grid-template-columns:1fr}.hero-inner{padding-block:3rem 0}.hero-video{margin:1.5rem 0 2rem}}
+.hero {
+  grid-template-columns: minmax(0, 1.22fr) minmax(0, .78fr);
+  align-items: center;
+  gap: clamp(1rem, 4vw, 4rem);
+  padding: clamp(1rem, 4vw, 3rem) max(5vw, calc((100% - 85rem) / 2));
+  background: radial-gradient(ellipse at top left, #30224f, var(--bg) 74%);
+  min-height: clamp(28rem, 67svh, 43rem);
+}
+.hero-inner { width: 100%; padding-block: 1rem; }
+.hero h1 { font-size: clamp(3.4rem, 6.4vw, 7rem); }
+.hero-video { margin: 0; min-width: 0; background: var(--bg); border: 1px solid var(--line); }
+.hero-player { display: grid; place-items: center; aspect-ratio: 16 / 9; background: center / cover url("https://simplepadel.com/wp-content/uploads/2026/05/pulse-padel-hub-padel-banner-opt.jpg") #211935; }
+.hero-player iframe { width: 100%; height: 100%; border: 0; }
+.hero-player button { cursor: pointer; }
+.hero-player button[hidden] { display: none; }
+.hero-video figcaption { display: flex; flex-wrap: wrap; gap: .3rem 1rem; justify-content: space-between; padding: .65rem .85rem; font-size: .875rem; }
+.hero-video figcaption a { color: var(--lime); }
+@media (max-width: 780px) {
+  .hero { grid-template-columns: 1fr; min-height: 0; }
+  .hero h1 { font-size: clamp(3.4rem, 10vw, 5.7rem); }
+}
 .languages button{display:inline-flex;align-items:center;gap:.35rem}.flag{display:block;width:20px;height:14px;object-fit:cover;border-radius:2px;flex:none}
 @media(max-width:380px){.bar{column-gap:.55rem}.bar nav{gap:.8rem}.languages button{padding:.3rem .35rem}}
 .programs{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:1.25rem 2rem}.programs p:not(.label){max-width:33rem;color:var(--muted);margin-bottom:0}
-@media(max-width:780px){.hero-video{grid-row:1;margin:1rem 0 0}.hero-inner{padding-block:1.5rem 2.5rem}}
-
-.instagram-feature{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,23rem);gap:1.5rem;align-items:center;margin-top:2rem;padding:clamp(1rem,3vw,2rem);background:var(--panel)}.instagram-feature p{color:var(--muted)}.instagram-feature iframe{width:100%;height:30rem;background:#fff;border:0}@media(max-width:700px){.instagram-feature{grid-template-columns:1fr}}
+.community-actions { margin-top: 1.5rem; }
+.learn { margin-top: 3rem; padding-top: 2rem; border-top: 1px solid var(--line); }
 .club-logo{display:block;width:clamp(7rem,13vw,10rem);height:auto;background:white;border-radius:3px;object-fit:contain}.club-media{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1.5rem;margin-top:1.5rem}.club-media figure{margin:0;min-width:0;background:var(--panel)}.club-media iframe{display:block;width:100%;height:29rem;border:0;background:white}.club-media figcaption{padding:.8rem 1rem}.club-media a{color:var(--lime)}@media(max-width:700px){.club-media{grid-template-columns:1fr}}
 </style>
-
 </head>
 <body>
 <header class="bar" id="top">
@@ -39,16 +56,21 @@
 </header>
 <main>
 <section class="hero" aria-labelledby="hero-title">
-<div class="hero-inner">
-<p class="label">NORTH MIAMI, FL</p>
-<h1 id="hero-title"><span data-es="VIVÍ EL">FEEL THE</span><em data-es="PÁDEL.">PULSE.</em></h1>
-<p class="intro" data-es="Seis canchas al aire libre en North Miami. Reservá tu partido, mejorá tu juego y encontrá tu grupo.">Six outdoor padel courts in North Miami. Book a match, sharpen your game and meet your next doubles partner.</p>
-<div class="hero-actions"><a class="button" href="https://playtomic.com/clubs/pulse-padel-hub" data-es="Reservar cancha">Book a court</a><a class="button ghost" href="#club-tour" data-es="Ver recorrido">Watch the tour</a></div>
-</div>
 <figure class="hero-video" id="club-tour">
+<div class="hero-player">
+<button class="button" id="play-tour" type="button" hidden data-es="Reproducir recorrido">Play club tour</button>
+<template id="tour-frame">
 <iframe src="https://www.youtube-nocookie.com/embed/zskR6PzJ0x4?autoplay=1&amp;mute=1&amp;playsinline=1&amp;loop=1&amp;playlist=zskR6PzJ0x4" title="Inside Pulse Padel Hub" data-title-es="Recorrido por Pulse Padel Hub" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe>
-<figcaption><span data-es="Recorrido por el club · BizPadel">Club tour · BizPadel</span> <a href="https://www.youtube.com/watch?v=zskR6PzJ0x4" target="_blank" rel="noopener noreferrer" data-es="Abrir en YouTube">Watch on YouTube</a></figcaption>
+</template>
+</div>
+<figcaption><span data-es="Las canchas de Pulse · BizPadel">On court at Pulse · BizPadel</span> <a href="https://www.youtube.com/watch?v=zskR6PzJ0x4" target="_blank" rel="noopener noreferrer" data-es="Abrir en YouTube">Watch on YouTube</a></figcaption>
 </figure>
+<div class="hero-inner">
+<p class="label" data-es="PULSE PADEL HUB · NORTH MIAMI">PULSE PADEL HUB · NORTH MIAMI</p>
+<h1 id="hero-title"><span data-es="VENÍ A JUGAR.">COME PLAY.</span><em data-es="JUGÁ EN EQUIPO.">PLAY TOGETHER.</em></h1>
+<p class="intro" data-es="Seis canchas al aire libre en Pepper Park. Vení con amigos o sumate a un encuentro para conocer gente. Si es tu primera vez, te ayudamos a empezar.">Six outdoor courts at Pepper Park. Bring your friends or meet new players at a social session. First time playing? We’ll help you get started.</p>
+<div class="hero-actions"><a class="button" href="https://playtomic.com/clubs/pulse-padel-hub" data-es="Reservar cancha">Book a court</a><a class="button ghost" href="#videos" data-es="Conocé a la comunidad">Meet the community</a></div>
+</div>
 </section>
 <section class="strip" aria-label="Club features">
 <span data-es="6 CANCHAS AL AIRE LIBRE">6 OUTDOOR COURTS</span><span data-es="CLASES PARA TODOS LOS NIVELES">COACHING FOR ALL LEVELS</span><span data-es="ESTACIONAMIENTO GRATUITO">FREE PARKING</span>
@@ -73,17 +95,18 @@
 <div class="hero-actions"><a class="button" href="https://pulsepadelhub.playbypoint.com/programs?facility_id=805" data-es="Ver agenda de Pulse">See Pulse programs</a><a class="button ghost" href="tel:+17542099564" data-es="Consultar por partidos sociales">Ask about social play</a></div>
 </div></section>
 <section id="videos"><div class="wrap section">
-<p class="label">VIDEOS</p>
-<h2 data-es="Aprendé a jugar.">Learn to play.</h2>
-<div id="video-grid" class="video-grid"></div>
-<div class="instagram-feature">
-<div><h3 data-es="Pulse en Instagram">Pulse on Instagram</h3><p data-es="Mirá los reels del club para ver cómo se juega y qué pasa en las canchas.">See the club’s reels for a look at what’s happening on court.</p><div class="hero-actions"><a class="button ghost" href="https://www.instagram.com/pulsepadelhub/reel/C-5gmSPugpD/" data-es="Abrir este reel">Open this reel</a><a class="button ghost" href="https://www.instagram.com/pulsepadelhub/reels/" data-es="Más reels del club">More club reels</a></div></div>
-<iframe src="https://www.instagram.com/reel/C-5gmSPugpD/embed/" loading="lazy" title="Pulse Padel Hub on Instagram"></iframe>
-</div>
+<p class="label" data-es="LA COMUNIDAD DE PULSE">THE PULSE COMMUNITY</p>
+<h2 data-es="Así se vive Pulse.">Life at Pulse.</h2>
+<p class="intro" data-es="Conocé las canchas y a la gente que juega en Pulse a través de las publicaciones del club.">Get a feel for the courts and the people who play here through the club’s Instagram.</p>
 <div class="club-media">
-<figure><iframe src="https://www.instagram.com/p/DXXOWAkCdsH/embed/" loading="lazy" title="Photo from Pulse Padel Hub"></iframe><figcaption><a href="https://www.instagram.com/pulsepadelhub/p/DXXOWAkCdsH/" data-es="Ver la foto en Instagram">See the photo on Instagram</a></figcaption></figure>
-<figure><iframe src="https://www.instagram.com/reel/DXNRUDFiWWh/embed/" loading="lazy" title="Pulse Padel Hub play and booking reel"></iframe><figcaption><a href="https://www.instagram.com/pulsepadelhub/reel/DXNRUDFiWWh/" data-es="Ver el reel en Instagram">Watch the reel on Instagram</a></figcaption></figure>
+<figure><iframe src="https://www.instagram.com/reel/C-5gmSPugpD/embed/" loading="lazy" title="A look around Pulse Padel Hub" data-title-es="Un recorrido por Pulse Padel Hub" allowfullscreen></iframe><figcaption><a href="https://www.instagram.com/pulsepadelhub/reel/C-5gmSPugpD/" data-es="Conocé las canchas">See the courts</a></figcaption></figure>
+<figure><iframe src="https://www.instagram.com/reel/DgOdSRhJnBo/embed/" loading="lazy" title="The Pulse Padel Hub community" data-title-es="La comunidad de Pulse Padel Hub" allowfullscreen></iframe><figcaption><a href="https://www.instagram.com/pulsepadelhub/reel/DgOdSRhJnBo/" data-es="Conocé a la comunidad">Meet the Pulse team</a></figcaption></figure>
+<figure><iframe src="https://www.instagram.com/reel/DXNRUDFiWWh/embed/" loading="lazy" title="Playing at Pulse Padel Hub" data-title-es="Jugá en Pulse Padel Hub" allowfullscreen></iframe><figcaption><a href="https://www.instagram.com/pulsepadelhub/reel/DXNRUDFiWWh/" data-es="Mirá cómo se juega en Pulse">See what it’s like to play at Pulse</a></figcaption></figure>
+<figure><iframe src="https://www.instagram.com/p/DXXOWAkCdsH/embed/" loading="lazy" title="Photo from Pulse Padel Hub" data-title-es="Foto de Pulse Padel Hub"></iframe><figcaption><a href="https://www.instagram.com/pulsepadelhub/p/DXXOWAkCdsH/" data-es="Ver la foto en Instagram">See the photo on Instagram</a></figcaption></figure>
 </div>
+<div class="hero-actions community-actions"><a class="button ghost" href="https://www.instagram.com/pulsepadelhub/reels/" data-es="Más reels del club">More club reels</a><a class="button ghost" href="#programs" data-es="Encontrá tu próximo partido">Find your next match</a></div>
+<div class="learn"><h3 data-es="¿Es tu primera vez jugando?">New to padel?</h3>
+<div id="video-grid" class="video-grid"></div></div>
 </div></section>
 <section id="visit" class="wrap section visit">
 <div><p class="label" data-es="UBICACIÓN Y CONTACTO">LOCATION & CONTACT</p><h2 data-es="Nos vemos en North Miami.">See you in North Miami.</h2><p>Pepper Park · 1355 NW 135th St, North Miami, FL 33167</p><p data-es="Todos los días, de 8:00 a. m. a 11:30 p. m.">Daily, 8:00 AM to 11:30 PM</p><div class="hero-actions"><a class="button" href="https://www.google.com/maps/search/?api=1&amp;query=1355+NW+135th+St+North+Miami+FL+33167" data-es="Cómo llegar">Get directions</a><a class="button ghost" href="tel:+17542099564" data-es="Llamar al club · (754) 209-9564">Call the club · (754) 209-9564</a></div></div>
@@ -114,6 +137,26 @@ const translations = [...document.querySelectorAll("[data-es]")].map(element => 
   en: element.textContent,
   es: element.dataset.es,
 }));
+const tourFrame = document.querySelector("#tour-frame").content.firstElementChild;
+const playTour = document.querySelector("#play-tour");
+const localizedFrames = [...document.querySelectorAll("[data-title-es]"), tourFrame]
+  .map(frame => ({ frame, english: frame.title }));
+
+function startTour() {
+  playTour.hidden = true;
+  playTour.after(tourFrame);
+}
+
+if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+  playTour.hidden = false;
+  playTour.addEventListener("click", () => {
+    startTour();
+    tourFrame.focus();
+  }, { once: true });
+} else {
+  startTour();
+}
+
 const videoGrid = document.querySelector("#video-grid");
 
 const cards = videos.map(video => {
@@ -151,8 +194,9 @@ const cards = videos.map(video => {
 function setLanguage(language) {
   const spanish = language === "es";
   document.documentElement.lang = language;
-  const tour = document.querySelector(".hero-video iframe");
-  tour.title = spanish ? tour.dataset.titleEs : "Inside Pulse Padel Hub";
+  localizedFrames.forEach(({ frame, english }) => {
+    frame.title = spanish ? frame.dataset.titleEs : english;
+  });
   translations.forEach(({ element, en, es }) => {
     element.textContent = spanish ? es : en;
   });
