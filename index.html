@@ -64,6 +64,13 @@
 .whatsapp-cta { gap: .5rem; background: #25d366; border-color: #25d366; color: #0b2817; }
 .whatsapp-cta:hover { background: #a1f1bb; border-color: #a1f1bb; color: #0b2817; }
 .club-media .night-court { width: 100%; grid-column: 1 / -1; aspect-ratio: 2.3; }
+.mobile-actions { display: none; }
+@media (max-width: 700px) {
+  body { padding-bottom: calc(4.5rem + env(safe-area-inset-bottom)); }
+  html { scroll-padding-bottom: calc(4.5rem + env(safe-area-inset-bottom)); }
+  .mobile-actions { position: fixed; inset: auto 0 0; z-index: 5; display: grid; grid-template-columns: 1fr 1fr; gap: .55rem; padding: .55rem 5% calc(.55rem + env(safe-area-inset-bottom)); background: var(--bg); border-top: 1px solid var(--line); }
+  .mobile-actions .button { padding-inline: .4rem; }
+}
 </style>
 </head>
 <body>
@@ -129,7 +136,7 @@
 </div></section>
 <section id="visit" class="wrap section visit">
 <div><p class="label" data-es="UBICACIÓN Y CONTACTO">LOCATION & CONTACT</p><h2 data-es="Nos vemos en North Miami.">See you in North Miami.</h2><p>Pepper Park · 1355 NW 135th St, North Miami, FL 33167</p><p data-es="Todos los días, de 8:00 a. m. a 11:30 p. m.">Daily, 8:00 AM to 11:30 PM</p><div class="hero-actions"><a class="button" href="https://www.google.com/maps/search/?api=1&amp;query=1355+NW+135th+St+North+Miami+FL+33167" data-es="Cómo llegar">Get directions</a><a class="button ghost" href="tel:+17542099564" data-es="Llamar al club · (754) 209-9564">Call the club · (754) 209-9564</a></div></div>
-<aside><h3 data-es="Antes de ir">Before you go</h3><details><summary data-es="¿Cómo reservo una cancha?">How do I book a court?</summary><p data-es="Abrí la plataforma de reservas del club, elegí un horario y confirmá desde ahí.">Open the club’s booking platform, choose a time and complete the reservation there.</p></details><details><summary data-es="¿Puedo jugar si recién empiezo?">Can I play as a beginner?</summary><p data-es="Sí. Consultá los programas de iniciación o preguntá al club por clases para principiantes.">Yes. Browse introductory programs or ask the club about beginner lessons.</p></details><details><summary data-es="¿Puedo alquilar equipamiento?">Can I rent equipment?</summary><p data-es="Llamá al club para confirmar disponibilidad antes de tu visita.">Call the club to confirm what’s available before your visit.</p></details></aside>
+<aside id="first-visit"><h3 data-es="Tu primera visita">Your first visit</h3><details><summary data-es="¿Qué conviene llevar?">What should I bring?</summary><p data-es="Traé calzado de cancha y agua. Si no tenés pala, consultá al club por opciones de alquiler antes de ir.">Bring court shoes and water. If you need a racket, contact the club about rentals before you go.</p></details><details><summary data-es="¿Cómo reservo una cancha?">How do I book a court?</summary><p data-es="Abrí la plataforma de reservas del club, elegí un horario y confirmá desde ahí.">Open the club’s booking platform, choose a time and complete the reservation there.</p></details><details><summary data-es="¿Puedo jugar si recién empiezo?">Can I play as a beginner?</summary><p data-es="Sí. Consultá los programas de iniciación o preguntá al club por clases para principiantes.">Yes. Browse introductory programs or ask the club about beginner lessons.</p></details><details><summary data-es="¿Puedo alquilar equipamiento?">Can I rent equipment?</summary><p data-es="Llamá al club para confirmar disponibilidad antes de tu visita.">Call the club to confirm what’s available before your visit.</p></details></aside>
 </section>
 <section id="padel-world" class="wrap section">
 <h2 data-es="El pádel en el mundo.">Padel around the world.</h2>
@@ -154,6 +161,7 @@
 </div>
 </div>
 </footer>
+<div class="mobile-actions"><a class="button" href="https://playtomic.com/clubs/pulse-padel-hub" data-es="Reservar cancha">Book a court</a><a class="button whatsapp-cta" href="https://wa.me/17542099564"><svg aria-hidden="true" width="21" height="21"><use href="#whatsapp-icon"/></svg>WhatsApp</a></div>
 <script>
 const videos = [
   { id: "CQC26clP9rc", title: ["Padel rules in Spanish", "Reglas del pádel"], credit: ["Spanish-language explainer by Proyecto Capricho Español", "Video en español de Proyecto Capricho Español"] },
