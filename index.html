@@ -223,7 +223,7 @@
 </div>
 <div class="footer-networks" role="group" aria-label="Social media">
 <a class="footer-social" href="https://www.instagram.com/pulsepadelhub/" aria-label="Instagram" title="Instagram"><svg aria-hidden="true" width="21" height="21"><use href="#instagram-icon"/></svg></a>
-<a class="footer-social" href="https://www.youtube.com/watch?v=zskR6PzJ0x4" aria-label="Pulse Padel Hub featured on YouTube" title="Pulse Padel Hub featured on YouTube"><svg aria-hidden="true" width="23" height="23"><use href="#youtube-icon"/></svg></a>
+<a class="footer-social" href="https://www.youtube-nocookie.com/embed/zskR6PzJ0x4?start=181&amp;end=187&amp;controls=1&amp;rel=0" aria-label="Pulse Padel Hub featured on YouTube" title="Pulse Padel Hub featured on YouTube"><svg aria-hidden="true" width="23" height="23"><use href="#youtube-icon"/></svg></a>
 <a class="footer-social footer-whatsapp" href="https://wa.me/17542099564" aria-label="WhatsApp Pulse Padel Hub (754) 209-9564"><svg aria-hidden="true" width="21" height="21"><use href="#whatsapp-icon"/></svg><span>(754) 209-9564</span></a>
 </div>
 </div>
@@ -255,22 +255,27 @@ const cards = videos.map(video => {
   const heading = document.createElement("h3");
   const credit = document.createElement("p");
   const fallback = document.createElement("a");
-  fallback.href = `https://www.youtube.com/watch?v=${video.id}`;
+  fallback.href = `https://www.youtube-nocookie.com/embed/${video.id}?start=181&end=187&controls=1&rel=0`;
   fallback.target = "_blank";
   fallback.rel = "noopener noreferrer";
   card.append(player, heading, credit, fallback);
   videoGrid.append(card);
 
-  play.addEventListener("click", () => {
+  function startVideo({ manual = false } = {}) {
     const frame = document.createElement("iframe");
-    frame.title = heading.textContent;
-    frame.src = `https://www.youtube-nocookie.com/embed/${video.id}?autoplay=1`;
+    frame.title = heading.textContent || video.title[0];
+    const options = new URLSearchParams({
+      autoplay: "1", mute: "1", playsinline: "1", controls: "1", start: "181", end: "187", rel: "0",
+    });
+    frame.src = `https://www.youtube-nocookie.com/embed/${video.id}?${options}`;
+    frame.referrerPolicy = "strict-origin-when-cross-origin";
     frame.allow = "autoplay; encrypted-media; picture-in-picture; fullscreen";
     frame.allowFullscreen = true;
     player.replaceChildren(frame);
-    frame.focus();
-  });
-  return { video, player, play, playLabel, heading, credit, fallback };
+    if (manual) frame.focus();
+  }
+  play.addEventListener("click", () => startVideo({ manual: true }), { once: true });
+  return { video, player, play, playLabel, heading, credit, fallback, startVideo };
 });
 
 const inquiries = {
@@ -309,6 +314,9 @@ function setLanguage(language) {
 let preferredLanguage = "en";
 try { preferredLanguage = localStorage.getItem("pulse-language-en-first") || preferredLanguage; } catch {}
 setLanguage(preferredLanguage === "es" ? "es" : "en");
+if (!window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+  cards.forEach(({ startVideo }) => startVideo());
+}
 document.querySelectorAll("[data-language]").forEach(button => {
   button.addEventListener("click", () => setLanguage(button.dataset.language));
 });
