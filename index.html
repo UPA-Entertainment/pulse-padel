@@ -128,6 +128,11 @@
 .review-selected { outline: 3px solid var(--lime); outline-offset: -4px; }
 .review-picking :is(header.bar, main section, footer.site-footer):hover { outline: 2px dashed var(--lime); outline-offset: -3px; cursor: crosshair; }
 @media (max-width: 700px) { .review-panel { bottom: 4.5rem; } }
+.review-panel input { display: block; width: 100%; border: 1px solid var(--line); border-radius: .35rem; padding: .45rem; color: var(--ink); background: var(--bg); font: inherit; }
+#section-editor > p { margin: .7rem 0; font-size: .9rem; }
+#section-fields { display: grid; gap: .35rem; }
+#section-fields label { overflow-wrap: anywhere; font-size: .85rem; }
+#section-fields :is(input, textarea) { margin-top: .15rem; font-size: 1rem; }
 </style>
 <link rel="canonical" href="https://upa-entertainment.github.io/pulse-padel/">
 <script type="application/ld+json">{"@context":"https://schema.org","@type":["LocalBusiness","SportsActivityLocation"],"name":"Pulse Padel Hub","url":"https://upa-entertainment.github.io/pulse-padel/","telephone":"+17542099564","address":{"@type":"PostalAddress","streetAddress":"1355 NW 135th St","addressLocality":"North Miami","addressRegion":"FL","postalCode":"33167","addressCountry":"US"},"sameAs":["https://www.instagram.com/pulsepadelhub/"],"hasMap":"https://www.google.com/maps/search/?api=1&query=Pulse+Padel+Hub+North+Miami"}</script>
@@ -245,13 +250,21 @@
 <h2 id="review-title">Revisar la web</h2>
 <label for="review-area">Parte de la página</label><select id="review-area"></select>
 <div class="review-actions"><button class="button ghost" type="button" id="review-pick" aria-pressed="false">Marcar en la página</button></div>
-<label for="review-note">¿Qué querés cambiar?</label><textarea id="review-note" rows="3" maxlength="1200"></textarea>
+<div id="review-comments"><label for="review-note">¿Qué querés cambiar?</label><textarea id="review-note" rows="3" maxlength="1200"></textarea>
 <div class="review-actions"><button class="button" type="button" id="review-copy">Copiar pedido</button><a class="button ghost" href="./">Salir de revisión</a></div>
+</div>
+<div id="section-editor" hidden>
+<p>Elegí el idioma arriba para editar cada versión. El borrador se guarda en este navegador.</p>
+<div id="section-fields"></div>
+<div class="review-actions"><button class="button" type="button" id="section-save">Guardar borrador</button><button class="button ghost" type="button" id="section-copy">Copiar cambios para publicar</button><a class="button ghost" href="./">Salir del editor</a></div>
+</div>
 <output id="review-status" role="status"></output>
-<textarea id="review-result" rows="3" readonly hidden aria-label="Pedido listo para copiar"></textarea>
+<textarea id="review-result" rows="3" readonly hidden aria-label="Texto listo para copiar"></textarea>
 </aside>
 <script>
-const reviewMode = new URLSearchParams(location.search).get("review") === "1";
+const pageOptions = new URLSearchParams(location.search);
+const editorMode = pageOptions.get("edit") === "1";
+const reviewMode = editorMode || pageOptions.get("review") === "1";
 const videos = [
   { id: "zskR6PzJ0x4", club: true, title: ["A look inside Pulse Padel Hub", "Conocé Pulse Padel Hub"], credit: ["Club footage by BizPadel", "Imágenes del club por BizPadel"] },
 ];
@@ -331,6 +344,7 @@ function setLanguage(language) {
     if (frame) frame.title = video.title[index];
   });
   try { localStorage.setItem("pulse-language-en-first", language); } catch {}
+  document.dispatchEvent(new Event("pulse-language-change"));
 }
 
 let preferredLanguage = "en";
@@ -378,6 +392,7 @@ if (reviewMode) {
   function selectRegion(index, scroll = false) {
     regions.forEach((region, i) => region.classList.toggle("review-selected", i === index));
     area.value = String(index);
+    if (editorMode) panel.dispatchEvent(new Event("pulse-area-change"));
     if (scroll) regions[index].scrollIntoView({ block: "center" });
   }
   function setPicking(enabled) {
@@ -398,7 +413,8 @@ if (reviewMode) {
     event.stopPropagation();
     setPicking(false);
     selectRegion(regions.indexOf(region));
-    note.focus();
+    if (editorMode) document.querySelector("#section-fields input, #section-fields textarea")?.focus();
+    else note.focus();
   }, true);
   document.addEventListener("keydown", event => {
     if (event.key === "Escape" && pick.getAttribute("aria-pressed") === "true") {
@@ -429,6 +445,145 @@ if (reviewMode) {
       status.textContent = "Copiá el texto seleccionado y pegalo en el chat.";
     }
   });
+}
+if (editorMode) {
+  const panel = document.querySelector("#review-panel");
+  const area = document.querySelector("#review-area");
+  const fieldset = document.querySelector("#section-fields");
+  const status = document.querySelector("#review-status");
+  const result = document.querySelector("#review-result");
+  const regions = [...document.querySelectorAll("header.bar, main section, footer.site-footer")];
+  const storageKey = "pulse-section-draft-v1";
+  const translationByNode = new Map(translations.map(item => [item.element, item]));
+  let draft = {};
+  try {
+    const stored = JSON.parse(localStorage.getItem(storageKey) || "{}");
+    if (stored && typeof stored === "object" && !Array.isArray(stored)) draft = stored;
+  } catch {}
+
+  const fieldsByRegion = regions.map((region, regionIndex) => {
+    const key = region.id || (region.matches(".hero") ? "hero" : "section-" + regionIndex);
+    const nodes = [...region.querySelectorAll("h1 span, h1 em, h2, h3, p, figcaption, a[href], img[src]")];
+    return nodes.flatMap((node, index) => {
+      const fieldKey = key + ":" + index;
+      const fields = [];
+      if (node.textContent.trim() && !node.children.length) {
+        const original = translationByNode.get(node) || { en: node.textContent, es: node.textContent };
+        fields.push({ key: fieldKey + ":text", node, type: "text", original, label: node.textContent.trim(), section: key });
+      }
+      if (node.matches("a[href]")) {
+        fields.push({ key: fieldKey + ":href", node, type: "href", original: node.getAttribute("href"), label: node.textContent.trim() || node.getAttribute("aria-label") || "Botón", section: key });
+      }
+      if (node.matches("img[src]") && !node.getAttribute("src").startsWith("data:")) {
+        fields.push({ key: fieldKey + ":src", node, type: "src", original: node.getAttribute("src"), label: node.alt || "Imagen", section: key });
+      }
+      return fields;
+    });
+  });
+  const allFields = fieldsByRegion.flat();
+  const language = () => document.documentElement.lang === "es" ? "es" : "en";
+  const draftKey = field => field.key + (field.type === "text" ? ":" + language() : "");
+  const originalValue = field => field.type === "text" ? field.original[language()] : field.original;
+  const currentValue = field => typeof draft[draftKey(field)] === "string" ? draft[draftKey(field)] : originalValue(field);
+
+  function valid(field, value) {
+    if (!value.trim()) return false;
+    if (field.type === "text") return true;
+    if (field.type === "href" && value.startsWith("#")) return true;
+    try {
+      const protocol = new URL(value).protocol;
+      return field.type === "src" ? protocol === "https:" : ["https:", "mailto:", "tel:"].includes(protocol);
+    } catch { return false; }
+  }
+  function preview(field, value) {
+    if (field.type === "text") field.node.textContent = value;
+    else field.node.setAttribute(field.type, value);
+  }
+  function applyDraft() {
+    allFields.forEach(field => {
+      const value = draft[draftKey(field)];
+      if (typeof value === "string" && valid(field, value)) preview(field, value);
+    });
+  }
+  function renderFields() {
+    result.hidden = true;
+    fieldset.replaceChildren();
+    const fields = fieldsByRegion[Number(area.value)] || [];
+    if (!fields.length) {
+      fieldset.textContent = "Esta sección no tiene textos o enlaces editables.";
+      return;
+    }
+    fields.forEach(field => {
+      const label = document.createElement("label");
+      const prefix = field.type === "text" ? "Texto" : field.type === "href" ? "Enlace" : "URL de imagen";
+      label.textContent = prefix + " · " + field.label.slice(0, 75);
+      const input = document.createElement(field.type === "text" ? "textarea" : "input");
+      if (field.type === "text") input.rows = 2;
+      else input.inputMode = "url";
+      input.maxLength = 1500;
+      input.value = currentValue(field);
+      input.addEventListener("change", () => {
+        const value = field.type === "text" ? input.value : input.value.trim();
+        if (!valid(field, value)) {
+          input.setAttribute("aria-invalid", "true");
+          status.textContent = "Ingresá un texto o un enlace válido.";
+          return;
+        }
+        input.removeAttribute("aria-invalid");
+        if (value === originalValue(field)) delete draft[draftKey(field)];
+        else draft[draftKey(field)] = value;
+        preview(field, value);
+        status.textContent = "Cambio en la vista previa. Guardá el borrador para conservarlo.";
+      });
+      label.append(input);
+      fieldset.append(label);
+    });
+  }
+  document.querySelector("#review-title").textContent = "Editar por sección";
+  document.querySelector("#review-comments").hidden = true;
+  document.querySelector("#section-editor").hidden = false;
+  panel.addEventListener("pulse-area-change", renderFields);
+  document.addEventListener("pulse-language-change", () => { applyDraft(); renderFields(); });
+  panel.addEventListener("click", event => {
+    if (!event.target.closest("#section-save, #section-copy")) return;
+    if (!fieldset.querySelector('[aria-invalid="true"]')) return;
+    event.stopImmediatePropagation();
+    status.textContent = "Corregí el campo marcado antes de continuar.";
+  }, true);
+  document.querySelector("#section-save").addEventListener("click", () => {
+    try {
+      localStorage.setItem(storageKey, JSON.stringify(draft));
+      status.textContent = "Borrador guardado en este navegador.";
+    } catch { status.textContent = "No se pudo guardar. Copiá los cambios para conservarlos."; }
+  });
+  document.querySelector("#section-copy").addEventListener("click", async () => {
+    const lines = allFields.flatMap(field => {
+      const variants = field.type === "text" ? ["en", "es"] : [""];
+      return variants.flatMap(variant => {
+        const value = draft[field.key + (variant ? ":" + variant : "")];
+        if (typeof value !== "string" || !valid(field, value)) return [];
+        return [{ section: field.section, item: field.key, field: field.type, language: variant || undefined, original: variant ? field.original[variant] : field.original, replacement: value }];
+      });
+    });
+    if (!lines.length) {
+      status.textContent = "Todavía no hay cambios para copiar.";
+      return;
+    }
+    const text = "Publicar estos cambios en Pulse Padel Hub:\n" + JSON.stringify(lines, null, 2);
+    try {
+      await navigator.clipboard.writeText(text);
+      result.hidden = true;
+      status.textContent = "Cambios copiados. Pegalos en el chat para publicarlos.";
+    } catch {
+      result.value = text;
+      result.hidden = false;
+      result.focus();
+      result.select();
+      status.textContent = "Copiá el texto seleccionado y pegalo en el chat.";
+    }
+  });
+  applyDraft();
+  renderFields();
 }
 </script>
 </body>
